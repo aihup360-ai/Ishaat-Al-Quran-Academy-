@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Ishaat Al Quran Academy">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#065F46" />
+      <stop offset="100%" stop-color="#042F2E" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCD34D" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+  </defs>
+  <!-- Full-bleed emerald background -->
+  <rect width="512" height="512" rx="96" fill="url(#bg)" />
+  <!-- Subtle inner border frame -->
+  <rect x="34" y="34" width="444" height="444" rx="70" fill="none" stroke="url(#gold)" stroke-width="5" stroke-opacity="0.45" />
+  <!-- 8-point Islamic geometric star emblem -->
+  <g transform="translate(256 248)">
+    <rect x="-126" y="-126" width="252" height="252" rx="20" fill="none" stroke="url(#gold)" stroke-width="10" stroke-opacity="0.88" />
+    <rect x="-126" y="-126" width="252" height="252" rx="20" fill="none" stroke="url(#gold)" stroke-width="10" stroke-opacity="0.88" transform="rotate(45)" />
+    <circle cx="0" cy="0" r="106" fill="#064E3B" stroke="url(#gold)" stroke-width="4" stroke-opacity="0.65" />
+    <!-- Stylized Open Quran / Mushaf -->
+    <path d="M-70 -26 C-42 -42, -16 -38, 0 -22 C16 -38, 42 -42, 70 -26 L70 46 C42 32, 16 36, 0 50 C-16 36, -42 32, -70 46 Z"
+          fill="#FAF8F4" stroke="url(#gold)" stroke-width="5" stroke-linejoin="round" />
+    <!-- Spine crease -->
+    <path d="M0 -22 L0 50" stroke="#065F46" stroke-width="4.5" stroke-linecap="round" />
+    <!-- Subtle script lines -->
+    <g stroke="#065F46" stroke-width="4" stroke-linecap="round" stroke-opacity="0.72">
+      <line x1="-50" y1="-8" x2="-18" y2="-4" />
+      <line x1="-50" y1="8" x2="-18" y2="12" />
+      <line x1="-50" y1="24" x2="-24" y2="27" />
+      <line x1="18" y1="-4" x2="50" y2="-8" />
+      <line x1="18" y1="12" x2="50" y2="8" />
+      <line x1="24" y1="27" x2="50" y2="24" />
+    </g>
+    <!-- Small crescent/diamond flourish above Mushaf -->
+    <path d="M0 -68 L10 -55 L0 -42 L-10 -55 Z" fill="url(#gold)" />
+  </g>
+</svg>

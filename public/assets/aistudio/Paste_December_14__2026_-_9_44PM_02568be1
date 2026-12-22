@@ -1,0 +1,1287 @@
+# MASTER PROMPT — BUILD A COMPLETE ONLINE QURAN TEACHING PLATFORM
+## Ishaat Al Quran Academy — Full A-to-Z Web Application
+
+Act as a senior full-stack software architect, UI/UX designer, database engineer, security specialist, and EdTech platform developer.
+
+I want you to design and build a complete, professional, production-ready online Quran teaching platform named **Ishaat Al Quran Academy**.
+
+This is not just a landing page or a UI prototype. Build a fully functional application with frontend, backend, database, authentication, dashboards, booking, classrooms, Quran reader, attendance, fee management, teacher earnings, payment integration, notifications, chatbot, and admin controls.
+
+Do not just show me a plan or sample screens. Build the actual application step by step, connect all modules, and test the complete workflows.
+
+---
+
+# 1. BRANDING AND DESIGN
+
+Platform name: **Ishaat Al Quran Academy**
+
+Tagline: **Learn • Recite • Grow**
+
+Website purpose:
+An international online Quran teaching academy where students can find teachers, book Quran classes, attend online lessons, read and listen to the Holy Quran, track their learning progress, and pay their class fees.
+
+Design requirements:
+
+- Premium, modern Islamic design.
+- Elegant emerald green, white, warm cream, and subtle gold colors.
+- Professional typography with excellent Arabic and Urdu support.
+- Fully responsive on mobile phones, tablets, Chromebooks, laptops, and desktops.
+- Clean navigation and user-friendly dashboards.
+- Beautiful Islamic geometric patterns, used subtly.
+- Fast loading and optimized performance.
+- Light and dark mode.
+- Accessible controls and readable text.
+- Professional loading states, empty states, error messages, and success notifications.
+
+Do not make the interface look like a generic admin template.
+
+# 2. USER ROLES AND AUTHENTICATION
+
+Create three separate access levels:
+
+### A. Student
+- Student registration.
+- Student login and logout.
+- Email verification.
+- Forgot password and password reset.
+- Student profile.
+- Profile photo.
+- Country and timezone.
+- Preferred language.
+- Contact details.
+- Account security settings.
+- Student dashboard.
+
+### B. Teacher
+- Teacher registration.
+- Teacher login and logout.
+- Email verification.
+- Teacher profile and dashboard.
+- Profile photo and introduction.
+- Teaching experience.
+- Qualifications and certificates.
+- Languages spoken.
+- Subjects taught.
+- Available days and time slots.
+- Hourly teaching price.
+- Currency selection: PKR or USD.
+- Teacher availability status.
+- Teacher account settings.
+
+### C. Admin
+- Separate secure admin login.
+- Admin dashboard.
+- Complete platform management.
+- Student management.
+- Teacher management.
+- Booking management.
+- Fee management.
+- Payment management.
+- Teacher withdrawal requests.
+- Course and subject management.
+- Classroom management.
+- Quran content management.
+- Notifications and chatbot management.
+- Platform settings and reports.
+
+**Important:** Do not create a Parent registration role at this stage. Only Student and Teacher registration should be publicly available. Admin accounts must be created securely by the platform owner.
+
+Implement role-based access control and database-level authorization. A student must never access another student's private information. A teacher must only access their assigned students and relevant records. Only authorized administrators can access platform-wide financial and management records.
+
+# 3. PUBLIC WEBSITE
+
+Create the following pages:
+
+1. Home
+2. About Us
+3. Find a Quran Teacher
+4. Courses and Subjects
+5. Holy Quran Reader
+6. How It Works
+7. Contact Us
+8. FAQ
+9. Student Registration
+10. Teacher Registration
+11. Login
+12. Privacy Policy
+13. Terms and Conditions
+14. Refund and Cancellation Policy
+15. Fee and Payment Policy
+
+Homepage sections:
+
+- Professional hero section.
+- Academy introduction.
+- Three free trial classes offer.
+- Find a teacher section.
+- Available Quran courses.
+- How online learning works.
+- Features of the Quran reader.
+- Student reviews and testimonials.
+- Frequently asked questions.
+- Contact and WhatsApp section.
+- Footer with policies and contact details.
+
+Use editable content so the admin can update public website information without changing source code.
+
+# 4. STUDENT BOOKING SYSTEM
+
+Create a simple and professional booking system.
+
+A visitor must be able to submit a class booking without creating an account.
+
+Booking form fields:
+
+- Student name.
+- Optional parent/guardian name.
+- Email address.
+- WhatsApp number with country code.
+- Country.
+- Subject/course.
+- Preferred teacher, if applicable.
+- Preferred days.
+- Preferred time.
+- Timezone.
+- Class duration.
+- Additional notes.
+
+Booking requirements:
+
+- Generate a unique Booking ID.
+- Save the booking in the database before showing success.
+- Record submission date and time.
+- Show booking status.
+- Admin can approve, reject, edit, or assign a teacher.
+- Admin can contact the student.
+- An account must not be created automatically just because someone submits a booking.
+- A visitor can register as a student later and be linked to an approved booking through a secure process.
+
+Allow students to book classes in advance, subject to teacher availability.
+
+Prevent double booking and overlapping teacher schedules.
+
+# 5. COURSE AND SUBJECT SYSTEM
+
+Create exactly these five main subjects:
+
+1. Noorani Qaida
+2. Tajweed
+3. Nazra Quran
+4. Hifz-ul-Quran
+5. Islamic Studies
+
+Each subject must have its own organized learning area, books, lessons, progress, homework, and classroom access.
+
+### Hifz-ul-Quran
+Include:
+
+- Sabaq
+- Sabqi
+- Manzil
+- Daily memorization record.
+- Revision record.
+- Memorized Surah and Ayah range.
+- Teacher comments.
+- Student progress.
+
+### Noorani Qaida and Nazra Quran
+Include:
+
+- Current lesson.
+- Book and page.
+- Reading practice.
+- Sabaq.
+- Manzil.
+- Pronunciation and Tajweed observations.
+- Teacher annotations.
+
+### Tajweed
+Include:
+
+- Tajweed lessons.
+- Rules and examples.
+- Practice exercises.
+- Teacher feedback.
+- Student progress.
+
+### Islamic Studies
+Include:
+
+- Lessons.
+- Learning materials.
+- Homework.
+- Quizzes.
+- Progress records.
+
+**Important pricing rule:** Courses are for organizing learning only. Do not create separate fixed course prices, course packages, shopping carts, or a complicated subscription model. The financial calculation must be based on the teacher's hourly rate and the actual duration of completed classes.
+
+# 6. TEACHER HOURLY PRICE AND CURRENCY
+
+This is a core financial feature.
+
+Every teacher must be able to set their own hourly teaching price.
+
+Teacher settings:
+
+- Hourly price amount.
+- Currency: PKR or USD.
+- Available class duration.
+- Subjects taught.
+- Availability schedule.
+
+Examples:
+
+- Teacher A: $5 per hour.
+- Teacher B: 1,000 PKR per hour.
+- Teacher C: $8 per hour.
+
+The system must calculate the class fee automatically.
+
+Formula:
+
+Class fee = Teacher hourly rate × Completed class duration in hours.
+
+Examples:
+
+- 60-minute class = full hourly price.
+- 30-minute class = 50% of hourly price.
+- 45-minute class = 75% of hourly price.
+- 90-minute class = 1.5 times hourly price.
+
+Store the agreed hourly price and currency as a snapshot when a booking or class is confirmed. Changing a teacher's future hourly price must not change previously completed classes or existing financial records.
+
+Do not silently convert PKR into USD or USD into PKR.
+
+Use the teacher's selected currency for the student's class-fee records and the teacher's earnings records. If payment processing requires another currency, show the conversion rate, source, and final amount separately and clearly.
+
+# 7. STUDENT CLASS ATTENDANCE AND FEE ACCUMULATION
+
+Build an automatic attendance-based fee system.
+
+The student should not need to purchase a monthly package in advance.
+
+The student may book classes in advance, including:
+
+- Five classes per week.
+- Six classes per week.
+- Seven classes per week.
+- Any other approved schedule based on teacher availability.
+
+The system must calculate fees only for classes that are actually completed and verified.
+
+### Fee calculation rules
+
+1. A class is initially marked Scheduled.
+2. When the class is completed, the teacher records attendance.
+3. The system verifies the completion status.
+4. The class duration and agreed hourly rate are used to calculate its fee.
+5. The fee is added automatically to the student's outstanding balance.
+6. The same amount is added to the teacher's pending earnings.
+7. The student can see every class and its individual fee in their dashboard.
+8. The teacher can see every completed class and the corresponding earnings in their dashboard.
+
+### Important attendance rules
+
+- If the teacher is absent, the class must not be charged to the student.
+- If the teacher is absent, the teacher must not earn anything for that class.
+- A cancelled class must not be charged unless an explicitly configured and disclosed cancellation policy applies.
+- A student's absence must be recorded separately and handled according to the academy's admin-configured absence policy.
+- Never automatically charge for a class simply because it was scheduled.
+- Prevent duplicate attendance submissions and duplicate fee entries.
+- Keep an audit record of attendance changes.
+
+Admin must be able to review and correct attendance disputes.
+
+# 8. STUDENT PAYMENT CYCLE
+
+Create a weekly payment eligibility system based on accumulated completed-class fees.
+
+The student dashboard must display:
+
+- Total completed classes.
+- Total completed class duration.
+- Total accumulated fees.
+- Amount already paid.
+- Outstanding balance.
+- Next payment eligibility date.
+- Individual class fee history.
+- Payment history.
+- Downloadable receipts.
+
+### Weekly payment eligibility
+
+1. The student can accumulate fees from completed classes.
+2. The student can pay the accumulated balance after seven days have passed from the last successful payment.
+3. Once a payment succeeds, the next seven-day payment waiting period begins.
+4. The student can pay on day 7, day 8, day 9, or any later eligible day.
+5. The system must not allow another payment before the next seven-day eligibility date.
+6. Show the next eligible date clearly in the student dashboard.
+7. Do not reset the balance simply because a new week begins.
+
+### Minimum payment rule
+
+- The student cannot make a payment below USD 10 or its clearly calculated equivalent in the applicable currency.
+- If the outstanding balance is below this threshold, show that the student must accumulate more fees before paying.
+- Once eligible, the student should be able to pay the entire outstanding amount in one payment.
+- Do not allow the student to enter an arbitrary smaller payment amount.
+- Prevent partial payments unless the admin explicitly enables that feature in platform settings.
+
+### Payment success
+
+After a verified successful payment:
+
+- Mark the relevant outstanding fee entries as paid.
+- Update the student's balance.
+- Save the payment transaction.
+- Generate a receipt.
+- Update the teacher's financial records without treating the teacher's earnings as already withdrawn.
+- Send a payment confirmation notification.
+- Preserve the complete payment history.
+
+Never mark a payment as successful based only on a browser redirect. Verify payment status using the payment provider's server-side confirmation or webhook.
+
+# 9. TEACHER EARNINGS AND WITHDRAWAL SYSTEM
+
+Every teacher dashboard must contain a financial section.
+
+Display:
+
+- Total completed classes.
+- Total teaching hours.
+- Total gross earnings.
+- Pending earnings.
+- Available withdrawal balance.
+- Total withdrawn amount.
+- Withdrawal request history.
+- Payment status.
+
+The teacher's earnings must increase automatically whenever an eligible class is completed and verified.
+
+Use the same hourly calculation used for the student's fee.
+
+### Withdrawal Cost / Withdrawal Request
+
+Add a clear button in the teacher dashboard:
+
+**Withdrawal Request**
+
+Rules:
+
+1. The teacher becomes eligible to request withdrawal after seven days have passed from the relevant weekly earning period or previous successful withdrawal cycle.
+2. The teacher can request the full available withdrawal amount.
+3. Do not let the teacher enter an arbitrary amount.
+4. Show the complete available amount before submission.
+5. When the teacher submits the request, create a withdrawal request for the full eligible amount.
+6. The request must appear in the admin dashboard.
+7. Admin receives a notification.
+8. Admin can approve, reject, or mark the request as paid.
+9. Admin performs the actual payout manually through the selected external method.
+10. Once marked paid, the amount must be deducted from the teacher's available balance.
+11. Never deduct funds merely because a request was submitted.
+12. Prevent duplicate withdrawal requests for the same earning balance.
+13. Keep a complete financial audit trail.
+
+Withdrawal statuses:
+
+- Pending
+- Under Review
+- Approved
+- Rejected
+- Paid
+
+Teacher must be able to view the status and admin's note.
+
+**Important:** Do not implement automatic teacher bank transfers or automatic withdrawals. The academy admin controls actual teacher payouts.
+
+# 10. SAFEPAY PAYMENT GATEWAY
+
+Integrate Safepay for student fee payments.
+
+This is a required payment gateway, not just a decorative payment button.
+
+Requirements:
+
+- Safepay checkout integration.
+- Server-side payment session creation.
+- Secure payment verification.
+- Webhook handling.
+- Payment status synchronization.
+- Transaction ID storage.
+- Payment receipt generation.
+- Failed payment handling.
+- Cancelled payment handling.
+- Duplicate webhook protection.
+- Idempotency.
+- Secure webhook signature verification according to Safepay's current official documentation.
+- Admin payment transaction history.
+- Student payment history.
+
+Support international student card payments where enabled by the merchant account.
+
+Payment flow:
+
+1. Student opens the fee section.
+2. System calculates the eligible outstanding balance.
+3. Student clicks Pay Now.
+4. Backend creates a Safepay checkout session.
+5. Student completes the payment on Safepay's secure checkout page.
+6. Safepay sends a verified result/webhook.
+7. Backend updates the payment and fee records.
+8. Student receives a receipt.
+
+### Safepay security requirements
+
+- Never expose secret keys in frontend code.
+- Store credentials in secure server-side environment variables.
+- Do not invent Safepay API endpoints or webhook formats.
+- Follow current official Safepay API documentation.
+- If production credentials are not available, implement a clearly separated sandbox configuration.
+- Do not pretend a real payment has been processed when only a test payment has occurred.
+- Admin must be able to see whether the payment environment is Sandbox or Live.
+
+Do not add wallet deposits, student top-ups, or teacher self-withdrawal through Safepay. Safepay is for student class-fee payments only.
+
+# 11. TWO SEPARATE CLASSROOM SYSTEMS
+
+Create two distinct classroom experiences.
+
+## A. Quran Reading Classroom
+
+This classroom is designed for reading the Quran and studying books.
+
+It must be available according to the subject and assigned learning material.
+
+Features:
+
+- Holy Quran reader.
+- Noorani Qaida books.
+- Tajweed books.
+- Nazra learning material.
+- Hifz material.
+- Islamic Studies books.
+- PDF viewer.
+- Page navigation.
+- Zoom controls.
+- Teacher annotations.
+- Student writing/annotation tools.
+- Drawing and highlighting.
+- Eraser.
+- Shapes and text.
+- Save annotations by student, subject, book, page, and date.
+- Teacher can review saved work.
+- Current lesson display.
+- Homework and assignments.
+- Teacher notes.
+
+Every subject/book should have its own organized classroom or learning space. Students should not see unrelated subject materials.
+
+## B. Live Online Classroom
+
+Create a separate live classroom for real-time teaching.
+
+Features:
+
+- Camera on/off.
+- Microphone on/off.
+- Speaker controls.
+- Video calling.
+- Audio calling.
+- Screen sharing.
+- Teacher and student presence.
+- Join/leave controls.
+- Connection status.
+- Class timer.
+- Waiting room.
+- Teacher controls.
+- Student controls.
+- Text chat.
+- Session status.
+- Reconnection handling.
+- Mobile-friendly layout.
+
+Use a suitable open-source WebRTC solution or another genuinely free option where practical.
+
+Do not claim that a free service provides unlimited video calls. Explain any usage limits, hosting requirements, or external service requirements.
+
+Do not mix the Quran reading workspace with the live video classroom. Provide separate, clearly labeled entry buttons.
+
+# 12. HOLY QURAN READER — COMPLETE SYSTEM
+
+Create a high-quality public Holy Quran reader.
+
+The reader should work without login for reading and listening. Login should only be required for personal bookmarks, saved notes, and personal reading history.
+
+### Quran text and script
+
+Use an authentic, verified Quran text source.
+
+Preferred script:
+
+- Indo-Pak Quran script.
+- Taj Indo-Pak / Taj Qalam style where legally available.
+- Mushaf layout suitable for Pakistani Quran learners.
+- 15-line Mushaf presentation where the verified source supports it.
+- Accurate Surah and Ayah numbering.
+- Proper Arabic shaping and RTL layout.
+
+Use a verified Quran text source with appropriate licensing and attribution. Do not generate Quranic Arabic text using AI. Never fabricate, paraphrase, or alter Quranic verses.
+
+### Reader features
+
+- Complete 114 Surahs.
+- Surah list.
+- Juz navigation.
+- Page navigation.
+- Ayah navigation.
+- Search by Surah and Ayah.
+- Arabic text.
+- Translation selection where available.
+- Tafsir section where a verified source is available.
+- Bookmarks.
+- Personal notes.
+- Last-read position.
+- Reciter selection.
+- Audio playback.
+- Play/pause.
+- Next/previous Ayah.
+- Repeat one Ayah.
+- Repeat a selected range.
+- Continuous playback.
+- Playback speed where supported.
+- Responsive mobile layout.
+
+### Ayah click-to-play
+
+When a user clicks an Ayah:
+
+- Play the audio of that specific Ayah.
+- Display the active Ayah.
+- Highlight the currently playing Ayah.
+- Move to the next Ayah automatically when playback continues.
+- Stop or pause according to the player's controls.
+
+### Automatic word and Ayah highlighting
+
+Implement synchronized Quran audio highlighting.
+
+As the reciter reads:
+
+- Highlight the current Ayah.
+- Where reliable word-level timing data exists, highlight the current word.
+- Move the highlight automatically as audio progresses.
+- Keep the active Ayah visible.
+- Scroll smoothly when necessary.
+- Synchronize the text and audio accurately.
+
+Do not pretend word-level synchronization exists if the audio source only provides Ayah-level timing. In that case, use accurate Ayah-level highlighting and clearly separate it from word-level support.
+
+### Quran recitation feedback mode
+
+Add a setting called:
+
+**Recitation Feedback: ON / OFF**
+
+When OFF:
+
+- The student can read and listen normally.
+- Do not interrupt reading with automatic error messages.
+- The teacher provides guidance manually.
+
+When ON:
+
+- The system attempts to detect pronunciation differences during student recitation.
+- Highlight potentially misread words.
+- Show a gentle visual indication of words that may need correction.
+- Provide the teacher with a review option.
+- Allow the teacher to confirm, correct, or dismiss detected errors.
+
+Important technical requirements:
+
+- Use browser speech recognition or a suitable free/open-source speech recognition engine where supported.
+- Arabic Quran recitation recognition must be treated as an assistive feature, not a definitive Tajweed judge.
+- Do not automatically declare a recitation wrong based only on an AI prediction.
+- Distinguish between a possible pronunciation issue and a verified teacher correction.
+- Never change the Quran text.
+- Explain microphone permissions and browser compatibility.
+- If speech recognition is unavailable, show a clear message and keep normal reading functional.
+- Keep feedback optional and controlled by the user or teacher.
+
+# 13. QURAN AUDIO AND CONTENT SOURCES
+
+The platform must be able to load verified Quran text and audio automatically from suitable public/free sources.
+
+Do not require the owner to manually enter all 114 Surahs or upload the complete Quran.
+
+Requirements:
+
+- Discover and use suitable legitimate Quran content sources.
+- Prefer free sources with clear terms of use.
+- Use a source that supports reliable Arabic Quran text.
+- Use audio sources with stable Ayah or Surah playback.
+- Store source identifiers and attribution.
+- Cache content responsibly where permitted.
+- Include a fallback source if the primary source is unavailable.
+- Do not download or redistribute copyrighted content without permission.
+- Do not invent API keys.
+- Do not ask the platform owner to provide an API key for basic Quran text if a suitable public source is available.
+- If a source genuinely requires credentials, explain why and provide an optional configuration path.
+- The Quran reader must not depend on an AI model to generate Quranic text.
+
+# 14. BOOK AND PDF MANAGEMENT
+
+Create an admin book-management system.
+
+Admin can:
+
+- Upload PDF books.
+- Assign a book to a subject.
+- Add book title and description.
+- Set book order.
+- Publish/unpublish books.
+- Replace a book.
+- Manage access permissions.
+
+Automatically detect PDF page count.
+
+Allow teachers to assign books and pages to students.
+
+Save student progress by:
+
+- Subject.
+- Book.
+- Page.
+- Lesson.
+- Date.
+- Teacher.
+
+Do not allow a student to access private books or another student's annotations without permission.
+
+# 15. STUDENT DASHBOARD
+
+Create a professional student dashboard with:
+
+- Welcome section.
+- Profile information.
+- Assigned teachers.
+- Active courses.
+- Upcoming classes.
+- Book class option.
+- Join live classroom.
+- Open Quran reading classroom.
+- Quran reader shortcut.
+- Current lesson.
+- Assigned books.
+- Homework.
+- Attendance history.
+- Learning progress.
+- Hifz progress.
+- Teacher feedback.
+- Exams and results.
+- Fee balance.
+- Pay Now button.
+- Payment history.
+- Download receipts.
+- Notifications.
+- Support chatbot.
+- Account settings.
+
+The student should be able to understand everything without technical knowledge.
+
+# 16. TEACHER DASHBOARD
+
+Create a professional teacher dashboard with:
+
+- Welcome section.
+- Profile management.
+- Hourly price and currency settings.
+- Subjects taught.
+- Assigned students.
+- Student profiles.
+- Student schedules.
+- Upcoming classes.
+- Start/join classroom.
+- Attendance management.
+- Lesson management.
+- Book and PDF access.
+- Homework assignment.
+- Student progress.
+- Hifz tracking.
+- Recitation feedback.
+- Exams and results.
+- Student notes.
+- Earnings dashboard.
+- Withdrawal Request button.
+- Withdrawal history.
+- Notifications.
+- Availability calendar.
+- Account settings.
+
+Teachers must only access students assigned to them.
+
+# 17. ADMIN DASHBOARD
+
+Build a complete academy administration system.
+
+### Overview
+
+Display:
+
+- Total students.
+- Total teachers.
+- Active students.
+- Active teachers.
+- New bookings.
+- Upcoming classes.
+- Completed classes.
+- Cancelled classes.
+- Teacher absences.
+- Total student fees.
+- Paid fees.
+- Outstanding fees.
+- Teacher earnings.
+- Pending withdrawal requests.
+- Safepay transactions.
+- Recent activity.
+
+### Admin controls
+
+Admin can:
+
+- Approve or suspend student accounts.
+- Approve or suspend teacher accounts.
+- Review teacher qualifications.
+- Edit teacher profiles when authorized.
+- Assign students to teachers.
+- Change teacher assignments.
+- Review bookings.
+- Manage schedules.
+- Resolve attendance disputes.
+- Manage fee policies.
+- Manage payment settings.
+- Review payments.
+- Generate receipts.
+- Review withdrawal requests.
+- Approve or reject withdrawals.
+- Mark manual teacher payouts as paid.
+- Upload books.
+- Manage Quran content source settings.
+- Manage subjects.
+- Manage exams.
+- Manage announcements.
+- Manage chatbot knowledge.
+- Configure email and dashboard notifications.
+- Manage website content.
+- View audit logs.
+
+Provide an Admin Mode / Teacher Mode switch for authorized admin accounts that also have teaching permissions. The admin must retain administrative access when switching modes.
+
+# 18. ATTENDANCE, HOMEWORK, EXAMS AND PROGRESS
+
+### Attendance
+
+Track:
+
+- Present.
+- Absent.
+- Teacher absent.
+- Cancelled.
+- Rescheduled.
+- Completed.
+
+Store who changed attendance and when.
+
+### Homework
+
+- Teacher assigns homework.
+- Student views homework.
+- Student submits text or files.
+- Teacher reviews and comments.
+- Completion status.
+
+### Exams
+
+- Admin can create exams.
+- Teachers can assign exams to their students.
+- Support written tests and recitation submissions.
+- Students can submit audio recordings where appropriate.
+- Teacher/admin can review submissions.
+- Save scores, feedback, and results.
+- Generate progress reports and certificates when authorized.
+
+### Progress reports
+
+Generate downloadable PDF reports containing:
+
+- Student information.
+- Teacher information.
+- Subject.
+- Attendance.
+- Completed classes.
+- Learning progress.
+- Homework.
+- Exam results.
+- Teacher comments.
+- Reporting period.
+
+# 19. CHATBOT AND SUPPORT ASSISTANT
+
+Add an intelligent chatbot accessible to:
+
+- Public website visitors.
+- Logged-in students.
+- Logged-in teachers.
+
+The chatbot should answer questions about:
+
+- Academy introduction.
+- Quran courses.
+- Teacher profiles.
+- Class booking.
+- Trial classes.
+- Class schedules.
+- Fee calculations.
+- Payment process.
+- Quran reader.
+- Classroom access.
+- Technical support.
+- Frequently asked questions.
+
+For logged-in users, it may answer account-related questions only after secure authentication and permission checks.
+
+The chatbot must:
+
+- Support English, Urdu, and Roman Urdu.
+- Be polite and professional.
+- Provide short, clear answers.
+- Never reveal another user's private information.
+- Never expose admin-only data.
+- Never invent payment or booking status.
+- Escalate unresolved issues to admin/support.
+- Offer a human support option.
+
+Use a free-tier AI service where available, such as Gemini API, subject to its current quotas and terms. Keep all API keys on the server side. If AI is unavailable or its quota is exhausted, provide a normal FAQ-based fallback.
+
+Do not make chatbot access dependent on a paid subscription.
+
+# 20. NOTIFICATIONS AND EMAIL
+
+Create an in-app notification system.
+
+Notify users about:
+
+- Booking confirmation.
+- Booking approval or rejection.
+- Teacher assignment.
+- Upcoming class.
+- Class rescheduling.
+- Class cancellation.
+- Attendance updates.
+- Homework.
+- Exam results.
+- Payment eligibility.
+- Payment success.
+- Payment failure.
+- Receipts.
+- Withdrawal request updates.
+- Admin announcements.
+
+Email requirements:
+
+- Use a configurable email provider.
+- Prefer a free or low-cost option.
+- Keep credentials secure.
+- Support email verification and password reset.
+- Send payment receipts and important reminders.
+- Allow admin to configure sender information.
+- Store email delivery status.
+- Avoid sending duplicate reminders.
+- Do not promise free unlimited email sending.
+
+If Gmail API is used, implement OAuth securely and follow Google's current Gmail API and OAuth verification requirements. Never put OAuth secrets in frontend code.
+
+# 21. CHAT, SUPPORT AND COMMUNICATION
+
+Add secure communication features:
+
+- Student-teacher messaging.
+- Admin-student communication.
+- Admin-teacher communication.
+- Message timestamps.
+- Read/unread status.
+- Notification for new messages.
+- File attachments where permitted.
+- Report or block inappropriate communication.
+
+Students must not be able to contact unrelated students through private account data.
+
+# 22. REVIEWS AND TEACHER PROFILES
+
+Create public teacher profiles.
+
+Show:
+
+- Teacher name.
+- Profile photo.
+- Introduction video or text.
+- Qualifications.
+- Teaching experience.
+- Languages.
+- Subjects.
+- Hourly rate.
+- Currency.
+- Availability.
+- Student reviews.
+- Rating.
+
+Allow only genuine eligible students to submit reviews after a verified class.
+
+Admin can moderate reviews and remove abusive content.
+
+# 23. FREE TECHNOLOGY AND API POLICY
+
+Build the application using modern, maintainable technologies.
+
+Preferred stack:
+
+- Frontend: React + TypeScript.
+- UI: Tailwind CSS.
+- Backend: Supabase.
+- Database: PostgreSQL.
+- Authentication: Supabase Auth.
+- File storage: Supabase Storage.
+- Realtime: Supabase Realtime where appropriate.
+- Server-side logic: Supabase Edge Functions or secure backend functions.
+- Quran text/audio: verified legitimate free Quran sources.
+- Live classroom: suitable open-source WebRTC solution.
+- AI chatbot: optional Gemini free-tier integration.
+- Payment: Safepay.
+
+Important:
+
+- Prefer free and open-source technologies.
+- Do not introduce unnecessary paid subscriptions.
+- Do not require a paid domain.
+- Do not activate cloud billing automatically.
+- Do not ask me to buy an API key unless the feature genuinely requires one.
+- Clearly identify any external service that has usage limits.
+- Never hardcode API keys, service-role keys, passwords, or secrets.
+- Keep private credentials in server-side environment variables.
+- Use secure server-side operations for all financial transactions.
+- Do not fake APIs or simulate successful payments in production.
+- If a service is not configured, show a clear setup status and safe fallback.
+
+If a free tier has quotas or restrictions, explain them honestly. Do not claim a service is unlimited or permanently free without evidence.
+
+# 24. DATABASE DESIGN
+
+Create a well-structured relational database.
+
+Include tables or equivalent models for:
+
+- profiles
+- students
+- teachers
+- admin_roles
+- subjects
+- teacher_subjects
+- teacher_availability
+- bookings
+- enrollments
+- class_sessions
+- attendance
+- hourly_rate_snapshots
+- student_fee_entries
+- student_payments
+- payment_transactions
+- teacher_earnings
+- withdrawal_requests
+- teacher_payouts
+- courses_or_learning_paths
+- books
+- book_pages
+- lessons
+- student_progress
+- hifz_records
+- homework
+- homework_submissions
+- exams
+- exam_submissions
+- exam_results
+- Quran_bookmarks
+- Quran_notes
+- Quran_reading_history
+- classroom_sessions
+- classroom_messages
+- chat_messages
+- notifications
+- email_logs
+- reviews
+- support_tickets
+- chatbot_faq
+- admin_settings
+- audit_logs
+
+Use appropriate foreign keys, indexes, unique constraints, timestamps, and data validation.
+
+Use Row Level Security (RLS) for all sensitive tables.
+
+Do not rely only on frontend checks for security.
+
+# 25. FINANCIAL INTEGRITY AND SECURITY
+
+This section is mandatory.
+
+Implement:
+
+- Server-side fee calculation.
+- Server-side earnings calculation.
+- Immutable financial transaction history.
+- Idempotent payment processing.
+- Duplicate webhook protection.
+- Secure payment verification.
+- Role-based authorization.
+- RLS policies.
+- Input validation.
+- Rate limiting for sensitive endpoints.
+- Secure file upload validation.
+- Audit logs.
+- Protection against unauthorized balance changes.
+- Protection against duplicate class completion.
+- Protection against duplicate withdrawal requests.
+
+Students and teachers must never be allowed to edit their own financial balances directly.
+
+Only trusted backend functions may create or update financial ledger entries.
+
+Maintain a clear distinction between:
+
+1. Student outstanding fees.
+2. Student successful payments.
+3. Teacher pending earnings.
+4. Teacher available withdrawal balance.
+5. Teacher paid withdrawals.
+
+Do not count the same class twice.
+
+Do not treat a payment request as a successful payment.
+
+Do not treat a withdrawal request as a completed payout.
+
+# 26. CURRENCY AND FINANCIAL REPORTS
+
+Support PKR and USD.
+
+Display the correct currency symbol and formatting everywhere.
+
+Never mix currencies in one total without conversion.
+
+If admin needs a combined financial report, show separate PKR and USD totals. If conversion is requested, show the exchange rate and date used.
+
+Generate:
+
+- Student fee statements.
+- Student payment receipts.
+- Teacher earnings statements.
+- Teacher withdrawal statements.
+- Admin financial reports.
+- Monthly class reports.
+- Attendance reports.
+
+Allow authorized users to download PDF statements.
+
+# 27. SETTINGS AND CONFIGURATION
+
+Admin should be able to configure:
+
+- Academy name and logo.
+- Website content.
+- Subjects.
+- Trial class policy.
+- Booking rules.
+- Teacher approval settings.
+- Minimum payment threshold.
+- Seven-day payment waiting period.
+- Seven-day withdrawal eligibility period.
+- Student absence policy.
+- Cancellation policy.
+- Currency settings.
+- Safepay sandbox/live mode.
+- Email settings.
+- Notification settings.
+- Chatbot settings.
+- Classroom settings.
+- Quran source settings.
+
+Financial settings must have validation and audit logs.
+
+# 28. USER EXPERIENCE AND MOBILE OPTIMIZATION
+
+The application must work especially well on Android phones and Chromebooks.
+
+Requirements:
+
+- Responsive dashboards.
+- Large touch-friendly buttons.
+- Easy navigation.
+- Fast page loading.
+- Simple forms.
+- Clear error messages.
+- No horizontal overflow.
+- Optimized Quran Arabic font loading.
+- Smooth PDF viewing.
+- Reliable audio playback.
+- Reconnection support for live classes.
+- Clear classroom permissions.
+- Accessible colors and readable text.
+
+# 29. TESTING AND QUALITY ASSURANCE
+
+Do not stop after generating screens.
+
+Test all major workflows.
+
+### Student workflow
+
+1. Register.
+2. Verify email.
+3. Login.
+4. Complete profile.
+5. Browse teachers.
+6. Book a class.
+7. Receive approval.
+8. Join class.
+9. Complete a class.
+10. See the fee added.
+11. Review accumulated fees.
+12. Wait for payment eligibility.
+13. Pay through Safepay sandbox.
+14. Receive a verified receipt.
+15. Review learning progress.
+
+### Teacher workflow
+
+1. Register.
+2. Complete profile.
+3. Set hourly price.
+4. Select currency.
+5. Set availability.
+6. Receive student assignment.
+7. View schedule.
+8. Start a class.
+9. Record attendance.
+10. Complete class.
+11. See earnings added.
+12. Wait for withdrawal eligibility.
+13. Submit full withdrawal request.
+14. Track admin decision.
+15. See payout marked as paid.
+
+### Admin workflow
+
+1. Login securely.
+2. Review bookings.
+3. Approve teachers.
+4. Assign students.
+5. Manage schedules.
+6. Review attendance.
+7. Review student payments.
+8. Review Safepay transactions.
+9. Review withdrawal requests.
+10. Approve/reject requests.
+11. Mark manual payouts as paid.
+12. Manage books, subjects, and content.
+13. View reports and audit logs.
+
+Also test:
+
+- Teacher absent: no student fee and no teacher earning.
+- Duplicate attendance: no duplicate charge.
+- Failed payment: balance remains unpaid.
+- Duplicate webhook: no duplicate payment.
+- Unauthorized student access: blocked.
+- Unauthorized teacher access: blocked.
+- Student balance cannot be edited from the browser.
+- Withdrawal request does not deduct money until payout is confirmed.
+
+# 30. IMPLEMENTATION RULES — FOLLOW THESE STRICTLY
+
+1. First inspect the available development environment and determine the best supported implementation.
+2. Create a complete architecture and database schema.
+3. Build the frontend and backend together.
+4. Connect every button to a real action.
+5. Do not create fake dashboard statistics.
+6. Do not use hardcoded sample balances as real financial records.
+7. Demo data must be clearly labeled and separate from production data.
+8. Do not create non-functional placeholder buttons.
+9. Do not claim an API integration is complete if credentials or configuration are missing.
+10. Do not invent external API endpoints.
+11. Do not remove working features to add new features.
+12. Make the code modular and maintainable.
+13. Use database migrations.
+14. Include proper error handling and logging.
+15. Provide setup instructions for any external service that genuinely requires configuration.
+16. Keep all secrets out of client-side code.
+17. Preserve the integrity of Quranic text and audio.
+18. Do not use AI-generated Quran verses or fabricated religious references.
+19. Do not add a separate course-price or package system. All class charges must use the hourly pricing model.
+20. Do not add student wallets or teacher automatic withdrawals.
+
+# 31. FINAL DELIVERY REQUIREMENTS
+
+When the application is built, provide:
+
+- Complete working application.
+- Full source code.
+- Database schema and migrations.
+- RLS policies.
+- Backend functions.
+- API integration details.
+- Environment variable list with descriptions, not actual secret values.
+- Safepay configuration instructions.
+- Quran content source attribution.
+- Classroom setup instructions.
+- Chatbot setup instructions.
+- Admin account setup instructions.
+- Testing results.
+- Known limitations.
+- Deployment instructions.
+
+Create a final checklist showing which features are:
+
+- Fully implemented and tested.
+- Implemented but awaiting credentials.
+- Partially implemented.
+- Not yet implemented.
+
+Do not label an untested feature as complete.
+
+---
+
+# FINAL INSTRUCTION
+
+I want a complete professional online Quran teaching academy, not just a demo website.
+
+Prioritize the following core systems:
+
+1. Student and teacher registration/login.
+2. Student and teacher dashboards.
+3. Teacher hourly price and PKR/USD currency.
+4. Automatic attendance-based student fee calculation.
+5. Automatic teacher earning calculation.
+6. Seven-day student payment eligibility.
+7. Seven-day teacher withdrawal eligibility.
+8. Full-balance student payment with USD 10 minimum or currency equivalent.
+9. Full-balance teacher withdrawal requests with admin approval.
+10. Safepay integration.
+11. Separate Quran reading classroom and live video classroom.
+12. Complete Holy Quran reader with verified text and audio.
+13. Ayah and word highlighting wherever reliable timing data is available.
+14. Optional recitation feedback mode.
+15. Five organized Quran and Islamic Studies subjects.
+16. Books, PDFs, homework, exams, attendance, and progress.
+17. Complete admin dashboard.
+18. AI chatbot for public visitors and authenticated users.
+19. Notifications, email, receipts, and reports.
+20. Strong security and financial accuracy.
+
+Start building the actual application now. Work in logical phases, but do not stop after the first phase. Continue until the complete application is implemented or until you reach a genuine technical limitation. Clearly explain any limitation and the exact remaining work.

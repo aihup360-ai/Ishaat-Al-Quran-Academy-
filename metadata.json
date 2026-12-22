@@ -1,0 +1,6 @@
+{
+  "name": "Ishaat Al Quran Academy",
+  "description": "Learn, Recite, Grow — International online Quran teaching academy with verified Quran reader, individual student pricing, automated attendance billing, dual classrooms, and Safepay integration.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
